@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soumya Das — Full Stack Developer & AI Engineer</title>
+  <meta name="description" content="Soumya Das — Full Stack Developer, AI Engineer & Tech Enthusiast. IMCA student at Parul University with 8.54 CGPA. Building intelligent web solutions." />
+  <meta property="og:title" content="Soumya Das — Full Stack Developer" />
+  <meta property="og:description" content="Building impactful web solutions with AI integration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #050508;
+      --bg2:       #0c0c14;
+      --bg3:       #111122;
+      --surface:   rgba(255,255,255,.04);
+      --border:    rgba(255,255,255,.08);
+      --glow:      #6c63ff;
+      --glow2:     #00e5ff;
+      --glow3:     #ff6b6b;
+      --text:      #e8e8f0;
+      --muted:     #7070a0;
+      --accent:    #6c63ff;
+      --green:     #00ffa3;
+      --r:         16px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Mono', monospace;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* custom cursor */
+    #cursor {
+      width: 12px; height: 12px;
+      background: var(--glow);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform .15s ease;
+      mix-blend-mode: difference;
+    }
+    #cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(108,99,255,.5);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform .3s ease, width .2s, height .2s;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { cursor: none; font-family: inherit; }
+
+    /* ─── NOISE OVERLAY ────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 180px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: .5;
+    }
+
+    /* ─── SCROLLBAR ────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--glow); border-radius: 2px; }
+
+    /* ─── NAVBAR ───────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(5,5,8,.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: padding .3s;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.1rem;
+      letter-spacing: -.02em;
+      background: linear-gradient(135deg, var(--glow), var(--glow2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: .75rem; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--muted);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 8px 20px;
+      border: 1px solid var(--glow);
+      border-radius: 6px;
+      font-size: .75rem; letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--glow);
+      transition: background .2s, color .2s;
+    }
+    .nav-cta:hover { background: var(--glow); color: #fff; }
+
+    /* ─── HERO ─────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 120px 60px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* animated gradient orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .orb1 { width: 600px; height: 600px; background: rgba(108,99,255,.15); top: -100px; left: -100px; }
+    .orb2 { width: 400px; height: 400px; background: rgba(0,229,255,.1); bottom: -50px; right: 0; animation-delay: -5s; }
+    .orb3 { width: 300px; height: 300px; background: rgba(0,255,163,.08); top: 40%; left: 50%; animation-delay: -8s; }
+    @keyframes drift {
+      from { transform: translate(0,0) scale(1); }
+      to { transform: translate(30px,40px) scale(1.1); }
+    }
+
+    /* grid lines bg */
+    #hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 900px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: .7rem; letter-spacing: .1em;
+      color: var(--muted);
+      margin-bottom: 32px;
+      animation: fadeUp .8s ease forwards;
+      opacity: 0;
+    }
+    .hero-badge span { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: .95;
+      letter-spacing: -.04em;
+      animation: fadeUp .8s .2s ease forwards;
+      opacity: 0;
+    }
+    .hero-name .line1 { display: block; }
+    .hero-name .line2 {
+      display: block;
+      background: linear-gradient(135deg, var(--glow) 0%, var(--glow2) 50%, var(--green) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .hero-tagline {
+      margin-top: 24px;
+      font-size: clamp(.85rem, 1.5vw, 1rem);
+      color: var(--muted);
+      letter-spacing: .02em;
+      min-height: 1.6em;
+      animation: fadeUp .8s .4s ease forwards;
+      opacity: 0;
+    }
+    #typewriter { color: var(--glow2); }
+    .cursor-blink { animation: blink .8s step-end infinite; }
+    @keyframes blink { 50%{ opacity:0; } }
+
+    .hero-desc {
+      margin-top: 20px;
+      max-width: 520px;
+      margin-left: auto; margin-right: auto;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.8;
+      animation: fadeUp .8s .6s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-ctas {
+      margin-top: 40px;
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp .8s .8s ease forwards;
+      opacity: 0;
+    }
+    .btn-primary {
+      padding: 14px 32px;
+      background: var(--glow);
+      border: none; border-radius: 8px;
+      font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+      color: #fff; font-family: inherit;
+      position: relative; overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,.15));
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(108,99,255,.4); }
+    .btn-ghost {
+      padding: 14px 32px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--text); background: none; font-family: inherit;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-ghost:hover { border-color: var(--glow); background: rgba(108,99,255,.08); }
+
+    .hero-stats {
+      margin-top: 64px;
+      display: flex; gap: 48px; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp .8s 1s ease forwards;
+      opacity: 0;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--glow), var(--glow2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--muted); font-size: .65rem; letter-spacing: .1em;
+      animation: fadeUp .8s 1.2s ease forwards; opacity: 0;
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, var(--muted), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine { 0%{height:0;opacity:0} 50%{height:48px;opacity:1} 100%{height:48px;opacity:0} }
+
+    /* ─── SECTION COMMONS ──────────────────────────────────────── */
+    section { padding: 120px 60px; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--glow); margin-bottom: 16px;
+    }
+    .section-label::before {
+      content: ''; display: block;
+      width: 24px; height: 1px; background: var(--glow);
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -.03em;
+      margin-bottom: 16px;
+    }
+    .section-sub { color: var(--muted); font-size: .82rem; line-height: 1.8; max-width: 560px; }
+    .divider { width: 1px; background: var(--border); }
+
+    /* glass card */
+    .glass {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      backdrop-filter: blur(12px);
+    }
+
+    /* ─── ABOUT ────────────────────────────────────────────────── */
+    #about { background: var(--bg2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .about-visual {
+      position: relative;
+      display: flex; justify-content: center;
+    }
+    .avatar-wrap {
+      width: 280px; height: 280px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--glow), var(--glow2));
+      padding: 2px;
+      position: relative;
+    }
+    .avatar-inner {
+      width: 100%; height: 100%;
+      border-radius: 22px;
+      background: var(--bg3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .avatar-badge {
+      position: absolute;
+      bottom: -16px; right: -16px;
+      padding: 10px 20px;
+      background: var(--glow);
+      border-radius: 10px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: .85rem;
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(108,99,255,.4);
+    }
+    .about-floating {
+      position: absolute; top: -24px; left: -24px;
+      padding: 12px 18px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: .72rem; color: var(--muted);
+    }
+    .about-floating strong { display: block; color: var(--green); font-size: 1.1rem; font-family: 'Syne', sans-serif; }
+
+    .about-content { }
+    .about-highlights {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-top: 32px;
+    }
+    .highlight-item {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color .2s, background .2s;
+    }
+    .highlight-item:hover { border-color: var(--glow); background: rgba(108,99,255,.06); }
+    .highlight-item .icon { font-size: 1.4rem; margin-bottom: 8px; }
+    .highlight-item strong { font-size: .8rem; color: var(--text); display: block; margin-bottom: 4px; }
+    .highlight-item span { font-size: .72rem; color: var(--muted); }
+
+    /* ─── SKILLS ───────────────────────────────────────────────── */
+    #skills { }
+    .skills-container { max-width: 1100px; margin: 48px auto 0; }
+    .skills-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 40px;
+    }
+    .tab-btn {
+      padding: 8px 20px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      background: none; color: var(--muted);
+      font-family: inherit; font-size: .72rem;
+      letter-spacing: .06em; text-transform: uppercase;
+      transition: all .2s;
+    }
+    .tab-btn.active { border-color: var(--glow); background: rgba(108,99,255,.15); color: var(--glow); }
+    .tab-btn:hover:not(.active) { border-color: var(--muted); color: var(--text); }
+    .skills-panel { display: none; }
+    .skills-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .skill-card {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .skill-card:hover { transform: translateY(-4px); border-color: var(--glow); box-shadow: 0 8px 30px rgba(108,99,255,.15); }
+    .skill-card .skill-name { font-size: .8rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .skill-card .skill-level { font-size: .65rem; color: var(--muted); }
+    .skill-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .skill-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--glow), var(--glow2));
+      width: 0;
+      transition: width 1.2s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* tech grid */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 12px;
+      margin-top: 40px;
+    }
+    .tech-pill {
+      padding: 12px 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      font-size: .68rem;
+      color: var(--muted);
+      transition: all .2s;
+    }
+    .tech-pill:hover { border-color: var(--glow2); color: var(--text); background: rgba(0,229,255,.06); transform: translateY(-2px); }
+    .tech-pill .ti { font-size: 1.4rem; margin-bottom: 6px; display: block; }
+
+    /* ─── PROJECTS ─────────────────────────────────────────────── */
+    #projects { background: var(--bg2); }
+    .projects-grid {
+      max-width: 1100px; margin: 48px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+      display: flex; flex-direction: column;
+      background: rgba(255,255,255,.02);
+    }
+    .project-card:hover { transform: translateY(-6px); border-color: var(--glow); box-shadow: 0 20px 60px rgba(108,99,255,.15); }
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+    .project-icon { font-size: 2rem; }
+    .project-links { display: flex; gap: 8px; }
+    .project-link {
+      width: 32px; height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; color: var(--muted);
+      transition: all .2s;
+    }
+    .project-link:hover { border-color: var(--glow); color: var(--glow); }
+    .project-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .project-desc { color: var(--muted); font-size: .78rem; line-height: 1.7; flex: 1; margin-bottom: 20px; }
+    .project-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: .62rem; letter-spacing: .06em;
+      color: var(--muted);
+    }
+    .project-featured { border-color: rgba(108,99,255,.3); background: rgba(108,99,255,.05); }
+    .feat-label { font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--glow); margin-bottom: 8px; }
+
+    /* ─── EXPERIENCE TIMELINE ──────────────────────────────────── */
+    #experience { }
+    .timeline { max-width: 800px; margin: 48px auto 0; position: relative; }
+    .timeline::before {
+      content: ''; position: absolute; left: 16px; top: 0; bottom: 0;
+      width: 1px; background: linear-gradient(to bottom, var(--glow), transparent);
+    }
+    .tl-item { display: flex; gap: 32px; margin-bottom: 48px; }
+    .tl-dot {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--glow);
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem;
+      box-shadow: 0 0 20px rgba(108,99,255,.3);
+    }
+    .tl-content { flex: 1; padding-top: 4px; }
+    .tl-date { font-size: .65rem; letter-spacing: .1em; color: var(--glow); text-transform: uppercase; margin-bottom: 8px; }
+    .tl-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+    .tl-org { font-size: .78rem; color: var(--glow2); margin-bottom: 12px; }
+    .tl-desc { font-size: .78rem; color: var(--muted); line-height: 1.8; }
+    .tl-bullets { list-style: none; margin-top: 12px; }
+    .tl-bullets li { font-size: .76rem; color: var(--muted); line-height: 1.7; padding-left: 16px; position: relative; }
+    .tl-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--glow); }
+
+    /* ─── CERTIFICATIONS ───────────────────────────────────────── */
+    #certifications { background: var(--bg2); }
+    .certs-grid {
+      max-width: 1100px; margin: 48px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .cert-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: all .2s;
+      display: flex; align-items: flex-start; gap: 16px;
+    }
+    .cert-card:hover { border-color: var(--green); box-shadow: 0 0 20px rgba(0,255,163,.1); }
+    .cert-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .cert-name { font-size: .85rem; font-weight: 600; margin-bottom: 4px; }
+    .cert-issuer { font-size: .72rem; color: var(--green); margin-bottom: 4px; }
+    .cert-year { font-size: .65rem; color: var(--muted); }
+
+    /* ─── AI FEATURES ──────────────────────────────────────────── */
+      #ai-features { }
+    .ai-grid {
+      max-width: 1100px; margin: 48px auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    /* AI Chat */
+    .ai-panel {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255,255,255,.02);
+    }
+    .ai-panel-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(108,99,255,.08);
+    }
+    .ai-panel-icon { font-size: 1.2rem; }
+    .ai-panel-title { font-family: 'Syne', sans-serif; font-size: .9rem; font-weight: 700; }
+    .ai-panel-sub { font-size: .65rem; color: var(--muted); }
+    .ai-panel-body { padding: 24px; }
+
+    /* Chat interface */
+    .chat-messages {
+      height: 260px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 12px;
+      margin-bottom: 16px;
+      padding: 4px;
+    }
+    .msg { max-width: 80%; padding: 10px 14px; border-radius: 12px; font-size: .76rem; line-height: 1.6; }
+    .msg-bot { background: rgba(108,99,255,.15); border: 1px solid rgba(108,99,255,.2); align-self: flex-start; border-radius: 4px 12px 12px 12px; }
+    .msg-user { background: rgba(255,255,255,.08); border: 1px solid var(--border); align-self: flex-end; border-radius: 12px 4px 12px 12px; }
+    .msg-thinking { color: var(--muted); font-style: italic; }
+
+    .chat-input-row { display: flex; gap: 8px; }
+    .chat-input {
+      flex: 1;
+      padding: 10px 16px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit; font-size: .76rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .chat-input:focus { border-color: var(--glow); }
+    .chat-send {
+      padding: 10px 18px;
+      background: var(--glow);
+      border: none; border-radius: 8px;
+      color: #fff; font-family: inherit; font-size: .76rem;
+      transition: opacity .2s;
+    }
+    .chat-send:hover { opacity: .85; }
+    .chat-send:disabled { opacity: .4; }
+
+    /* Quick prompts */
+    .quick-prompts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .qp {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: .62rem; color: var(--muted);
+      background: none; font-family: inherit;
+      transition: all .2s;
+    }
+    .qp:hover { border-color: var(--glow); color: var(--glow); }
+
+    /* API Key input */
+    .api-key-section {
+      grid-column: 1 / -1;
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex; align-items: center; gap: 16px;
+      background: rgba(255,255,255,.02);
+    }
+    .api-key-label { font-size: .72rem; color: var(--muted); flex-shrink: 0; }
+    .api-key-input {
+      flex: 1;
+      padding: 8px 14px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: 'DM Mono', monospace; font-size: .72rem;
+      outline: none;
+    }
+    .api-key-input:focus { border-color: var(--glow); }
+    .api-key-save {
+      padding: 8px 18px;
+      border: 1px solid var(--glow);
+      border-radius: 6px;
+      background: none; color: var(--glow);
+      font-family: inherit; font-size: .72rem;
+      transition: all .2s;
+    }
+    .api-key-save:hover { background: var(--glow); color: #fff; }
+
+    /* Project Generator */
+    .gen-select {
+      width: 100%; padding: 10px 14px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit; font-size: .76rem;
+      margin-bottom: 12px; outline: none;
+    }
+    .gen-output {
+      min-height: 160px;
+      padding: 14px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: .74rem; color: var(--muted);
+      line-height: 1.8; white-space: pre-wrap;
+    }
+
+    /* Resume analyzer */
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .76rem;
+      margin-bottom: 12px;
+      transition: border-color .2s;
+      cursor: pointer;
+    }
+    .upload-zone:hover { border-color: var(--glow); }
+    .upload-zone .big-icon { font-size: 2rem; margin-bottom: 8px; }
+    .analyze-result {
+      min-height: 120px;
+      padding: 14px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: .74rem; color: var(--muted);
+      line-height: 1.8; white-space: pre-wrap;
+      display: none;
+    }
+
+    /* ─── CONTACT ──────────────────────────────────────────────── */
+    #contact { background: var(--bg2); }
+    .contact-grid {
+      max-width: 1100px; margin: 48px auto 0;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: start;
+    }
+    .contact-info { }
+    .social-links { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+    .social-link {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: all .2s;
+    }
+    .social-link:hover { border-color: var(--glow); background: rgba(108,99,255,.08); transform: translateX(4px); }
+    .social-link .s-icon { font-size: 1.2rem; width: 36px; }
+    .social-link .s-info { }
+    .social-link .s-name { font-size: .8rem; color: var(--text); }
+    .social-link .s-handle { font-size: .68rem; color: var(--muted); }
+
+    .contact-form { }
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: .68rem; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+    .form-input, .form-textarea {
+      width: 100%; padding: 12px 16px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text); font-family: inherit; font-size: .8rem;
+      outline: none; transition: border-color .2s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--glow); }
+    .form-textarea { height: 120px; resize: none; }
+    .form-submit {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, var(--glow), var(--glow2));
+      border: none; border-radius: 8px;
+      color: #fff; font-family: inherit; font-size: .8rem;
+      letter-spacing: .06em; text-transform: uppercase;
+      transition: opacity .2s, transform .2s;
+    }
+    .form-submit:hover { opacity: .9; transform: translateY(-2px); }
+
+    /* ─── FOOTER ───────────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 40px 60px;
+      border-top: 1px solid var(--border);
+      font-size: .7rem;
+      color: var(--muted);
+    }
+    footer span { color: var(--glow); }
+
+    /* ─── MOBILE ───────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 80px 24px; }
+      #hero { padding: 100px 24px 60px; }
+      .about-grid, .contact-grid, .ai-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">SD.</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#ai-features">AI Tools</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span></span>
+      Available for Internship & Projects
+    </div>
+
+    <h1 class="hero-name">
+      <span class="line1">Soumya</span>
+      <span class="line2">Das</span>
+    </h1>
+
+    <p class="hero-tagline">
+      <span id="typewriter"></span><span class="cursor-blink">_</span>
+    </p>
+
+    <p class="hero-desc">
+      Full Stack Developer & AI Enthusiast pursuing IMCA at Parul University (CGPA: 8.54).
+      Building intelligent, scalable web solutions that bridge technology and impact.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="https://github.com/Soumya-Das-2006" target="_blank" class="btn-ghost">GitHub ↗</a>
+      <a href="mailto:soumyadastopper2006@gmail.com" class="btn-ghost">Get in Touch</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" data-count="33">0</div>
+        <div class="stat-label">GitHub Repos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8.54</div>
+        <div class="stat-label">CGPA</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="4">0</div>
+        <div class="stat-label">Major Projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-count="5">0</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-floating">
+        <strong>8.54</strong>CGPA — Parul University
+      </div>
+      <div class="avatar-wrap">
+        <div class="avatar-inner">👨‍💻</div>
+        <div class="avatar-badge">Full Stack Dev</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Crafting Digital<br />Experiences</h2>
+      <p class="section-sub">
+        I'm a passionate Full Stack Developer currently pursuing IMCA (Integrated Master of Computer Applications) at Parul University, Vadodara. With hands-on experience in building production-ready systems — from AI-powered banking platforms to e-learning solutions — I turn ideas into scalable, impactful web applications.
+      </p>
+      <p class="section-sub" style="margin-top:12px;">
+        My philosophy: <em style="color:var(--glow)">Learn → Build → Share → Repeat</em>. I'm actively exploring AI integration, REST APIs, and modern backend architecture while seeking internship opportunities to contribute to real-world teams.
+      </p>
+
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <div class="icon">🎓</div>
+          <strong>IMCA @ Parul University</strong>
+          <span>2nd Year · CGPA 8.54 · Vadodara, Gujarat</span>
+        </div>
+        <div class="highlight-item">
+          <div class="icon">🤖</div>
+          <strong>AI & ML Integration</strong>
+          <span>CNN, TensorFlow, ChatGPT APIs, n8n automation</span>
+        </div>
+        <div class="highlight-item">
+          <div class="icon">⚡</div>
+          <strong>Production Systems</strong>
+          <span>Banking, LMS, Marketplace — all live & deployed</span>
+        </div>
+        <div class="highlight-item">
+          <div class="icon">🏆</div>
+          <strong>Hackathon Enthusiast</strong>
+          <span>Smart India Hackathon 2025 · Tech Expo · Product Mgmt</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label">Tech Stack</div>
+    <h2 class="section-title">Skills & Expertise</h2>
+    <p class="section-sub">A broad and deep toolbox — from frontend pixel-craft to backend architecture and AI integration.</p>
+
+    <div class="skills-container">
+      <div class="skills-tabs">
+        <button class="tab-btn active" data-tab="frontend">Frontend</button>
+        <button class="tab-btn" data-tab="backend">Backend</button>
+        <button class="tab-btn" data-tab="database">Database</button>
+        <button class="tab-btn" data-tab="ai">AI & Tools</button>
+      </div>
+
+      <div class="skills-panel active" id="tab-frontend">
+        <div class="skill-card"><div class="skill-name">HTML5 / CSS3 <span class="skill-level">Expert</span></div><div class="skill-bar"><div class="skill-fill" data-w="95"></div></div></div>
+        <div class="skill-card"><div class="skill-name">JavaScript <span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-w="88"></div></div></div>
+        <div class="skill-card"><div class="skill-name">React.js <span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-w="82"></div></div></div>
+        <div class="skill-card"><div class="skill-name">Bootstrap <span class="skill-level">Expert</span></div><div class="skill-bar"><div class="skill-fill" data-w="92"></div></div></div>
+        <div class="skill-card"><div class="skill-name">Tailwind CSS <span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+        <div class="skill-card"><div class="skill-name">Next.js <span class="skill-level">Intermediate</span></div><div class="skill-bar"><div class="skill-fill" data-w="65"></div></div></div>
+        <div class="skill-card"><div class="skill-name">Responsive Design <span class="skill-level">Expert</span></div><div class="skill-bar"><div class="skill-fill" data-w="93"></div></div></div>
+        <div class="skill-card"><div class="skill-name">Figma / UI Design <span class="skill-level">Intermediate</span></div><div class="skill-bar"><div class="skill-fill" data-w="70"></div></div></div>
+      </div>
+
+      <div class="skills-panel" id="tab-backend">
+        <div class="skill-card"><div class="skill-name">PHP / Core PHP <span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+        <div class="skill-card"><div class="skill-name">Node.js / Express <span class="skill-level">Intermediate</span></div><div class="skill-bar"><div class="skill-fill" data-w="72"></div></div></div>
+        <div class="skill-card"><div class="skill-name">Python / Django <span class="skill-level">Intermediate</span></div><div class="skill-bar"><div class="skill-fill" data-w="68"></div></div></div>
+        <div class="skill-card"><div class="skill-name">ASP.NET <span class="skill-level">Beginner</span></div><div class="skill-bar"><div class="skill-fill" data-w="50"></div></div></div>
+        <div class="skill-card"><div class="skill-name">REST APIs / AJAX <span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-w="83"></div></div></div>
+        <div class="skill-card"><div class="skill-name">Java / C / C++ <span class="skill-level">Intermediate</span></div><div class="skill-bar"><div class="skill-fill" data-w="70"></div></div></div>
+        <div class="skill-card"><div class="skill-name">Auth / Role-based Access <span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+        <div class="skill-card"><div class="skill-name">Git / GitHub <span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      </div>
+
+      <div class="skills-panel" id="tab-database">
+        <div class="skill-card"><div class="skill-name">MySQL / MySQL Workbench <span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-w="87"></div></div></div>
+        <div class="skill-card"><div class="skill-name">MongoDB <span class="skill-level">Intermediate</span></div><div class="skill-bar"><div class="skill-fill" data-w="60"></div></div></div>
+        <div class="skill-card"><div class="skill-name">MS Access <span class="skill-level">Intermediate</span></div><div class="skill-bar"><div class="skill-fill" data-w="65"></div></div></div>
+        <div class="skill-card"><div class="skill-name">ER / DFD / Architecture Diagrams <span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+      </div>
+
+      <div class="skills-panel" id="tab-ai">
+        <div class="skill-card"><div class="skill-name">ChatGPT / Claude / Gemini <span class="skill-level">Expert</span></div><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
+        <div class="skill-card"><div class="skill-name">ML / CNN (TensorFlow) <span class="skill-level">Intermediate</span></div><div class="skill-bar"><div class="skill-fill" data-w="65"></div></div></div>
+        <div class="skill-card"><div class="skill-name">Prompt Engineering <span class="skill-level">Advanced</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+        <div class="skill-card"><div class="skill-name">n8n Automation <span class="skill-level">Intermediate</span></div><div class="skill-bar"><div class="skill-fill" data-w="62"></div></div></div>
+        <div class="skill-card"><div class="skill-name">Google Analytics <span class="skill-level">Certified</span></div><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
+        <div class="skill-card"><div class="skill-name">Groq / OpenAI APIs <span class="skill-level">Intermediate</span></div><div class="skill-bar"><div class="skill-fill" data-w="68"></div></div></div>
+        <div class="skill-card"><div class="skill-name">Suno.AI / VAPI.AI / Krea <span class="skill-level">Intermediate</span></div><div class="skill-bar"><div class="skill-fill" data-w="60"></div></div></div>
+        <div class="skill-card"><div class="skill-name">XAMPP / VS Code / PyCharm <span class="skill-level">Expert</span></div><div class="skill-bar"><div class="skill-fill" data-w="95"></div></div></div>
+      </div>
+    </div>
+
+    <!-- tech pills -->
+    <div class="tech-grid">
+      <div class="tech-pill"><span class="ti">🌐</span>HTML5</div>
+      <div class="tech-pill"><span class="ti">🎨</span>CSS3</div>
+      <div class="tech-pill"><span class="ti">⚡</span>JavaScript</div>
+      <div class="tech-pill"><span class="ti">⚛️</span>React</div>
+      <div class="tech-pill"><span class="ti">🐘</span>PHP</div>
+      <div class="tech-pill"><span class="ti">🟢</span>Node.js</div>
+      <div class="tech-pill"><span class="ti">🐍</span>Python</div>
+      <div class="tech-pill"><span class="ti">🐬</span>MySQL</div>
+      <div class="tech-pill"><span class="ti">🍃</span>MongoDB</div>
+      <div class="tech-pill"><span class="ti">🦋</span>Bootstrap</div>
+      <div class="tech-pill"><span class="ti">💨</span>Tailwind</div>
+      <div class="tech-pill"><span class="ti">🤖</span>AI/ML</div>
+      <div class="tech-pill"><span class="ti">📊</span>Figma</div>
+      <div class="tech-pill"><span class="ti">🔧</span>Git</div>
+      <div class="tech-pill"><span class="ti">☁️</span>GitHub</div>
+      <div class="tech-pill"><span class="ti">🔮</span>Django</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-sub">Production-ready systems built with real-world impact in mind — from AI-powered agriculture to rural banking platforms.</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card project-featured">
+      <div class="feat-label">⭐ Featured</div>
+      <div class="project-header">
+        <div class="project-icon">🌾</div>
+        <div class="project-links">
+          <a href="https://github.com/Soumya-Das-2006" target="_blank" class="project-link">↗</a>
+        </div>
+      </div>
+      <div class="project-title">AI Crop Health Diagnosis System</div>
+      <div class="project-desc">An AI-powered agriculture solution using CNN to detect crop diseases with 96%+ accuracy, identify seed quality (~92% classification), and calculate optimal fertilizer requirements. Trained on 1500+ images. Reduced seed selection errors by 35%, fertilizer overuse by 25-30%.</div>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">ML/CNN</span><span class="tag">Django</span><span class="tag">TensorFlow</span><span class="tag">Agriculture AI</span>
+      </div>
+    </div>
+
+    <div class="project-card project-featured">
+      <div class="feat-label">⭐ Featured</div>
+      <div class="project-header">
+        <div class="project-icon">🏦</div>
+        <div class="project-links">
+          <a href="https://github.com/Soumya-Das-2006" target="_blank" class="project-link">↗</a>
+        </div>
+      </div>
+      <div class="project-title">Rural Banking — AI Fraud Detection</div>
+      <div class="project-desc">Secure internet banking platform with AI/ML fraud detection for rural communities. Features fund transfers, account management, transaction logs, multi-level authentication, role-based access, and real-time anomaly detection using supervised/unsupervised learning.</div>
+      <div class="project-tags">
+        <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">AJAX</span><span class="tag">ML</span><span class="tag">JavaScript</span>
+      </div>
+    </div>
+
+    <div class="project-card project-featured">
+      <div class="feat-label">⭐ Featured</div>
+      <div class="project-header">
+        <div class="project-icon">📚</div>
+        <div class="project-links">
+          <a href="https://github.com/Soumya-Das-2006" target="_blank" class="project-link">↗</a>
+        </div>
+      </div>
+      <div class="project-title">Learning Management System</div>
+      <div class="project-desc">Scalable web-based LMS enhancing digital learning for rural institutions. Serves 1000+ users. Features secure login, role-based dashboards, enrollment, attendance, file uploads, performance tracking. AJAX integration improved performance by 40%.</div>
+      <div class="project-tags">
+        <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">AJAX</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🏛️</div>
+        <div class="project-links">
+          <a href="https://soumya-das-2006.github.io/University-Website-UI/" target="_blank" class="project-link">🌐</a>
+          <a href="https://github.com/Soumya-Das-2006" target="_blank" class="project-link">↗</a>
+        </div>
+      </div>
+      <div class="project-title">University Academic Portal</div>
+      <div class="project-desc">Professional multi-page university website showcasing academic programs, faculty, events & admissions. Secure admin dashboard with Core PHP + MySQL. Page load optimized by 35% through asset management.</div>
+      <div class="project-tags">
+        <span class="tag">HTML5</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🥗</div>
+        <div class="project-links">
+          <a href="https://github.com/Soumya-Das-2006" target="_blank" class="project-link">↗</a>
+        </div>
+      </div>
+      <div class="project-title">Foody — Organic Marketplace</div>
+      <div class="project-desc">Web marketplace connecting local farmers with consumers. Features product filters, cart, real-time cart updates, order tracking and secure authentication. 95% mobile usability score achieved.</div>
+      <div class="project-tags">
+        <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">AJAX</span><span class="tag">Bootstrap</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🤖</div>
+        <div class="project-links">
+          <a href="https://github.com/Soumya-Das-2006/AI-Chatbot-Voice-Search" target="_blank" class="project-link">↗</a>
+        </div>
+      </div>
+      <div class="project-title">AI Voice Chatbot</div>
+      <div class="project-desc">Voice-enabled AI assistant with speech recognition and synthesis. Natural language processing, real-time voice commands, and dynamic web speech API integration.</div>
+      <div class="project-tags">
+        <span class="tag">JavaScript</span><span class="tag">Web Speech API</span><span class="tag">AI</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:40px">
+    <a href="https://github.com/Soumya-Das-2006?tab=repositories" target="_blank" class="btn-ghost" style="display:inline-block">View All 33 Repositories ↗</a>
+  </div>
+</section>
+
+<!-- EXPERIENCE TIMELINE -->
+<section id="experience">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label">Timeline</div>
+    <h2 class="section-title">Experience &<br/>Education</h2>
+    <p class="section-sub">My journey from student to full-stack developer — building real systems that serve real communities.</p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot">🤖</div>
+      <div class="tl-content">
+        <div class="tl-date">Sept 2025 — Ongoing</div>
+        <div class="tl-title">AI-Powered Crop Health System</div>
+        <div class="tl-org">Independent Project · Python · ML · Django · GitHub</div>
+        <ul class="tl-bullets">
+          <li>Built CNN-based crop disease detection with 96%+ accuracy on 1500+ images</li>
+          <li>Developed soil pH/NPK analysis and fertilizer optimization modules</li>
+          <li>Created agri-marketplace with Django listing 50+ products</li>
+          <li>Reduced manual decision-making time by ~60% through automation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">📚</div>
+      <div class="tl-content">
+        <div class="tl-date">June 2025 — Aug 2025</div>
+        <div class="tl-title">Learning Management System</div>
+        <div class="tl-org">Full Stack Developer · PHP · MySQL · AJAX · Bootstrap</div>
+        <ul class="tl-bullets">
+          <li>Engineered scalable LMS for 1000+ rural college users</li>
+          <li>Built role-based dashboards for students, faculty, and admins</li>
+          <li>AJAX integration improved performance by 40%</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">🏦</div>
+      <div class="tl-content">
+        <div class="tl-date">Sept 2024 — Present</div>
+        <div class="tl-title">Lead Full Stack Developer — Rural Banking Platform</div>
+        <div class="tl-org">AI-Powered Internet Banking · PHP · MySQL · ML · JavaScript</div>
+        <ul class="tl-bullets">
+          <li>Architected secure online banking with AI/ML fraud detection</li>
+          <li>Implemented multi-level auth with role-based access control</li>
+          <li>Integrated supervised and unsupervised learning for anomaly detection</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">🎓</div>
+      <div class="tl-content">
+        <div class="tl-date">July 2024 — July 2028</div>
+        <div class="tl-title">IMCA — Integrated Master of Computer Applications</div>
+        <div class="tl-org">Parul University · Vadodara, Gujarat · CGPA: 8.54/10</div>
+        <div class="tl-desc">Currently in 4th Semester (transitioning to 5th). Specializing in web development, AI/ML, database systems, and software design patterns.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">🏆</div>
+      <div class="tl-content">
+        <div class="tl-date">2025</div>
+        <div class="tl-title">Achievements & Events</div>
+        <div class="tl-org">Hackathons · Certifications · Competitions</div>
+        <ul class="tl-bullets">
+          <li>Smart India Hackathon 2025 — Participant</li>
+          <li>Product Management Training — Certificate</li>
+          <li>Tech Expo — Certificate of Attendance</li>
+          <li>Google Analytics Certification</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">📸</div>
+      <div class="tl-content">
+        <div class="tl-date">March 2022 — June 2024</div>
+        <div class="tl-title">High School (H.S.C.) — Computer Science</div>
+        <div class="tl-org">Saharda Kalipada Vidyapith · Paschim Medinipur, West Bengal</div>
+        <div class="tl-desc">Completed under West Bengal Board with GPA 69.5/100. Foundation in computer science, mathematics and logical reasoning.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Certifications</h2>
+    <p class="section-sub">Continuously upgrading skills through industry-recognized certifications.</p>
+  </div>
+
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">📊</div>
+      <div>
+        <div class="cert-name">Google Analytics Certification</div>
+        <div class="cert-issuer">Google</div>
+        <div class="cert-year">2025</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🐍</div>
+      <div>
+        <div class="cert-name">Python Essentials 1 & 2</div>
+        <div class="cert-issuer">Cisco & Cognitive Class</div>
+        <div class="cert-year">2024</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🗃️</div>
+      <div>
+        <div class="cert-name">SQL and Relational Databases 101</div>
+        <div class="cert-issuer">IBM</div>
+        <div class="cert-year">2024</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">💻</div>
+      <div>
+        <div class="cert-name">Foundational C# with Microsoft</div>
+        <div class="cert-issuer">Microsoft</div>
+        <div class="cert-year">2024</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🌐</div>
+      <div>
+        <div class="cert-name">Full Stack Web Development</div>
+        <div class="cert-issuer">Udemy / Great Learning</div>
+        <div class="cert-year">2024</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🏆</div>
+      <div>
+        <div class="cert-name">Smart India Hackathon 2025</div>
+        <div class="cert-issuer">Government of India</div>
+        <div class="cert-year">2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI FEATURES -->
+<section id="ai-features">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label">Powered by Groq</div>
+    <h2 class="section-title">AI-Powered Tools</h2>
+    <p class="section-sub">Interactive AI tools powered by Groq API. Enter your Groq API key below to enable all features. Get a free key at <a href="https://console.groq.com" target="_blank" style="color:var(--glow2)">console.groq.com</a></p>
+  </div>
+
+  <div class="ai-grid" style="max-width:1100px;margin:32px auto 0">
+
+    <!-- API Key -->
+    <div class="api-key-section">
+      <span class="api-key-label">🔑 Groq API Key:</span>
+      <input type="password" class="api-key-input" id="groqKey" placeholder="gsk_xxxxxxxxxxxxxxxxxxxx" />
+      <button class="api-key-save" onclick="saveKey()">Save Key</button>
+      <span id="key-status" style="font-size:.7rem;color:var(--muted)">No key set</span>
+    </div>
+
+    <!-- Chat Assistant -->
+    <div class="ai-panel">
+      <div class="ai-panel-header">
+        <div class="ai-panel-icon">💬</div>
+        <div>
+          <div class="ai-panel-title">Portfolio Chat Assistant</div>
+          <div class="ai-panel-sub">Ask anything about Soumya's skills & experience</div>
+        </div>
+      </div>
+      <div class="ai-panel-body">
+        <div class="quick-prompts">
+          <button class="qp" onclick="quickAsk('What skills does Soumya have?')">Skills?</button>
+          <button class="qp" onclick="quickAsk('Tell me about the LMS project')">LMS Project</button>
+          <button class="qp" onclick="quickAsk('Is Soumya available for internship?')">Availability</button>
+          <button class="qp" onclick="quickAsk('What is Soumya\\'s CGPA and education?')">Education</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg msg-bot">👋 Hi! I'm Soumya's AI assistant. Ask me anything about his skills, projects, or experience!</div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chatInput" placeholder="Ask about skills, projects..." onkeydown="if(event.key==='Enter')sendChat()" />
+          <button class="chat-send" id="chatSend" onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Idea Generator -->
+    <div class="ai-panel">
+      <div class="ai-panel-header">
+        <div class="ai-panel-icon">💡</div>
+        <div>
+          <div class="ai-panel-title">Project Idea Generator</div>
+          <div class="ai-panel-sub">Get personalized project ideas based on tech stack</div>
+        </div>
+      </div>
+      <div class="ai-panel-body">
+        <select class="gen-select" id="techSelect">
+          <option value="PHP + MySQL + JavaScript">PHP + MySQL + JavaScript</option>
+          <option value="React + Node.js + MongoDB">React + Node.js + MongoDB</option>
+          <option value="Python + Django + ML">Python + Django + ML</option>
+          <option value="React + AI APIs">React + AI APIs</option>
+          <option value="Full Stack + AI">Full Stack + AI</option>
+        </select>
+        <select class="gen-select" id="domainSelect">
+          <option value="Healthcare">Healthcare</option>
+          <option value="Education">Education</option>
+          <option value="Agriculture">Agriculture</option>
+          <option value="Finance / Banking">Finance / Banking</option>
+          <option value="E-commerce">E-commerce</option>
+        </select>
+        <button class="btn-primary" style="width:100%;margin-bottom:12px" onclick="generateIdea()">Generate Project Idea ✨</button>
+        <div class="gen-output" id="ideaOutput">Your project idea will appear here...</div>
+      </div>
+    </div>
+
+    <!-- Resume Analyzer -->
+    <div class="ai-panel">
+      <div class="ai-panel-header">
+        <div class="ai-panel-icon">📄</div>
+        <div>
+          <div class="ai-panel-title">Resume Analyzer</div>
+          <div class="ai-panel-sub">Upload any resume to get AI feedback</div>
+        </div>
+      </div>
+      <div class="ai-panel-body">
+        <div class="upload-zone" onclick="document.getElementById('resumeFile').click()">
+          <div class="big-icon">📎</div>
+          <div>Click to upload resume (PDF or TXT)</div>
+          <div style="font-size:.62rem;margin-top:4px;color:var(--muted)">AI will provide structured feedback</div>
+        </div>
+        <input type="file" id="resumeFile" accept=".txt,.pdf" style="display:none" onchange="analyzeResume(this)" />
+        <button class="btn-ghost" style="width:100%;margin-bottom:12px" onclick="analyzeSoumyaResume()">✨ Analyze Soumya's Resume</button>
+        <div class="analyze-result" id="analyzeResult"></div>
+      </div>
+    </div>
+
+    <!-- Interview Coach -->
+    <div class="ai-panel">
+      <div class="ai-panel-header">
+        <div class="ai-panel-icon">🎯</div>
+        <div>
+          <div class="ai-panel-title">Coding Interview Coach</div>
+          <div class="ai-panel-sub">Practice with AI-generated DSA questions</div>
+        </div>
+      </div>
+      <div class="ai-panel-body">
+        <select class="gen-select" id="topicSelect">
+          <option>Arrays & Strings</option>
+          <option>Linked Lists</option>
+          <option>Trees & Graphs</option>
+          <option>Dynamic Programming</option>
+          <option>System Design</option>
+          <option>PHP Backend</option>
+          <option>React Frontend</option>
+          <option>SQL Queries</option>
+        </select>
+        <select class="gen-select" id="diffSelect">
+          <option>Easy</option>
+          <option>Medium</option>
+          <option>Hard</option>
+        </select>
+        <button class="btn-primary" style="width:100%;margin-bottom:12px" onclick="generateQuestion()">Generate Question 🎯</button>
+        <div class="gen-output" id="questionOutput">Your interview question will appear here...</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Let's Build<br/>Something Great</h2>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p class="section-sub" style="margin-bottom:32px">
+        I'm actively looking for internship opportunities and exciting projects. Whether you have a job opportunity, collaboration idea, or just want to say hi — my inbox is always open!
+      </p>
+
+      <div class="social-links">
+        <a href="mailto:soumyadastopper2006@gmail.com" class="social-link">
+          <div class="s-icon">📧</div>
+          <div class="s-info">
+            <div class="s-name">Email</div>
+            <div class="s-handle">soumyadastopper2006@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/soumya-das-b2613128a" target="_blank" class="social-link">
+          <div class="s-icon">💼</div>
+          <div class="s-info">
+            <div class="s-name">LinkedIn</div>
+            <div class="s-handle">soumya-das-b2613128a</div>
+          </div>
+        </a>
+        <a href="https://github.com/Soumya-Das-2006" target="_blank" class="social-link">
+          <div class="s-icon">🐙</div>
+          <div class="s-info">
+            <div class="s-name">GitHub</div>
+            <div class="s-handle">Soumya-Das-2006 · 33 repos</div>
+          </div>
+        </a>
+        <a href="https://instagram.com/soumyadas_topper" target="_blank" class="social-link">
+          <div class="s-icon">📸</div>
+          <div class="s-info">
+            <div class="s-name">Instagram</div>
+            <div class="s-handle">@soumyadas_topper</div>
+          </div>
+        </a>
+        <a href="tel:+918159824282" class="social-link">
+          <div class="s-icon">📞</div>
+          <div class="s-info">
+            <div class="s-name">Phone</div>
+            <div class="s-handle">+91 8159824282</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input class="form-input" id="cName" placeholder="John Doe" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" id="cEmail" type="email" placeholder="john@company.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <input class="form-input" id="cSubject" placeholder="Internship Opportunity / Project Collaboration" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" id="cMessage" placeholder="Tell me about the opportunity or project..."></textarea>
+      </div>
+      <button class="form-submit" onclick="sendContactEmail()">Send Message →</button>
+      <div id="form-feedback" style="margin-top:12px;font-size:.72rem;display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed & Built by <span>Soumya Das</span> · Full Stack Developer & AI Enthusiast</p>
+  <p style="margin-top:8px">
+    <a href="https://github.com/Soumya-Das-2006" target="_blank" style="color:var(--muted);margin:0 12px">GitHub</a>
+    <a href="https://linkedin.com/in/soumya-das-b2613128a" target="_blank" style="color:var(--muted);margin:0 12px">LinkedIn</a>
+    <a href="https://soumya-das-2006.github.io/Soumya-Das-Portfolio/" target="_blank" style="color:var(--muted);margin:0 12px">Portfolio</a>
+  </p>
+  <p style="margin-top:12px;color:rgba(255,255,255,.15);font-size:.6rem">© 2025 Soumya Das · Kolkata, West Bengal, India</p>
+</footer>
+
+
+<script>
+  /* ─── CURSOR ─────────────────────────────────────────────── */
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+  (function tick() {
+    rx += (mx-rx)*.15; ry += (my-ry)*.15;
+    cur.style.transform = `translate(${mx-6}px,${my-6}px)`;
+    ring.style.transform = `translate(${rx-18}px,${ry-18}px)`;
+    requestAnimationFrame(tick);
+  })();
+  document.querySelectorAll('a,button').forEach(el => {
+    el.addEventListener('mouseenter', ()=>{ ring.style.width='52px'; ring.style.height='52px'; });
+    el.addEventListener('mouseleave', ()=>{ ring.style.width='36px'; ring.style.height='36px'; });
+  });
+
+  /* ─── TYPEWRITER ─────────────────────────────────────────── */
+  const phrases = [
+    'Full Stack Developer',
+    'AI & ML Enthusiast',
+    'PHP & React Engineer',
+    'Open Source Contributor',
+    'Tech Problem Solver',
+    'IMCA Student @ Parul Univ'
+  ];
+  let pi=0,ci=0,deleting=false;
+  const tw = document.getElementById('typewriter');
+  function type() {
+    const phrase = phrases[pi];
+    if (!deleting) {
+      tw.textContent = phrase.slice(0,++ci);
+      if (ci===phrase.length) { deleting=true; setTimeout(type,1800); return; }
+    } else {
+      tw.textContent = phrase.slice(0,--ci);
+      if (ci===0) { deleting=false; pi=(pi+1)%phrases.length; }
+    }
+    setTimeout(type, deleting ? 50 : 90);
+  }
+  type();
+
+  /* ─── COUNTER ANIMATION ──────────────────────────────────── */
+  const counters = document.querySelectorAll('[data-count]');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, target = +el.dataset.count;
+      let count = 0;
+      const step = target/60;
+      const t = setInterval(()=>{
+        count = Math.min(count+step, target);
+        el.textContent = Math.floor(count);
+        if (count>=target) clearInterval(t);
+      }, 16);
+      observer.unobserve(el);
+    });
+  });
+  counters.forEach(c => observer.observe(c));
+
+  /* ─── SKILLS TABS ────────────────────────────────────────── */
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.skills-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+      animateBars();
+    });
+  });
+
+  function animateBars() {
+    document.querySelectorAll('.skills-panel.active .skill-fill').forEach(bar => {
+      setTimeout(()=>{ bar.style.width = bar.dataset.w + '%'; }, 100);
+    });
+  }
+
+  // Initial animation on scroll
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) animateBars(); });
+  });
+  barObs.observe(document.getElementById('skills'));
+
+  /* ─── GROQ API ───────────────────────────────────────────── */
+  let GROQ_KEY = '';
+
+  const PORTFOLIO_CONTEXT = `
+You are an AI assistant for Soumya Das's portfolio website. Here's complete info about Soumya:
+
+PERSONAL: Soumya Das, Full Stack Developer, Kolkata, West Bengal, India. 
+Email: soumyadastopper2006@gmail.com, Phone: +91 8159824282
+GitHub: github.com/Soumya-Das-2006 (33 repos), LinkedIn: linkedin.com/in/soumya-das-b2613128a
+Instagram: @soumyadas_topper
+
+EDUCATION: IMCA (Integrated Master of Computer Applications) at Parul University, Vadodara, Gujarat (July 2024 - July 2028). Current CGPA: 8.54/10 (4th Semester). Previously HSC from Saharda Kalipada Vidyapith, West Bengal (GPA 69.5).
+
+SKILLS: 
+- Frontend: HTML5, CSS3, JavaScript, React.js, Next.js, Bootstrap, Tailwind CSS, Responsive Design
+- Backend: PHP/Core PHP, Node.js, Express, Python, Django, ASP.NET, REST APIs, AJAX
+- Databases: MySQL, MongoDB, MySQL Workbench
+- AI/ML: ChatGPT, Claude, Gemini, GitHub Copilot, TensorFlow, CNN, n8n, Prompt Engineering, Groq
+- Tools: Git, GitHub, VS Code, XAMPP, Figma, Draw.io, PyCharm, NetBeans
+- Languages: Bengali (native), English, Hindi, Gujarati
+
+PROJECTS:
+1. AI-Powered Crop Health Diagnosis System (Sept 2025-Ongoing): CNN-based crop disease detection with 96%+ accuracy on 1500+ images. 92% seed classification accuracy. Fertilizer calculator, soil analysis, weather monitoring. Django agri-marketplace with 50+ products. Reduced manual decision time by 60%.
+
+2. Rural Banking - AI Fraud Detection (Sept 2024-Present): Secure internet banking for rural communities. ML fraud detection (supervised + unsupervised). Multi-level auth, role-based access, fund transfers, real-time anomaly detection.
+
+3. Learning Management System (June-Aug 2025): For 1000+ rural college users. Secure auth, role-based dashboards, enrollment, attendance. AJAX improved performance by 40%.
+
+4. University Website Portal (Mar-Apr 2025): Multi-page professional university website. Admin dashboard with Core PHP + MySQL. Page load optimized by 35%.
+
+5. Foody Organic Marketplace (Dec 2024-Jan 2025): Farmer-to-consumer marketplace. 95% mobile usability score. Real-time cart, order tracking, secure auth.
+
+6. AI Voice Chatbot: Voice-enabled AI with Web Speech API.
+
+CERTIFICATIONS: Google Analytics, Python Essentials 1&2 (Cisco), SQL & Relational Databases (IBM), Foundational C# (Microsoft), Full Stack Development (Udemy).
+ACHIEVEMENTS: Smart India Hackathon 2025 Participant, Product Management Training, Tech Expo Certificate.
+
+AVAILABILITY: Actively seeking internship opportunities. Goal is to build impactful web solutions combining AI and web development.
+
+Answer questions naturally, enthusiastically, and helpfully about Soumya. Be concise but informative.`;
+
+  function saveKey() {
+    GROQ_KEY = document.getElementById('groqKey').value.trim();
+    document.getElementById('key-status').textContent = GROQ_KEY ? '✅ Key saved!' : 'No key set';
+    document.getElementById('key-status').style.color = GROQ_KEY ? 'var(--green)' : 'var(--muted)';
+  }
+
+  async function callGroq(messages, systemPrompt='') {
+    if (!GROQ_KEY) {
+      return '⚠️ Please enter your Groq API key above first. Get one free at console.groq.com';
+    }
+    const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer '+GROQ_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'llama3-8b-8192',
+        messages: systemPrompt ? [{ role:'system', content:systemPrompt }, ...messages] : messages,
+        max_tokens: 512,
+        temperature: 0.7
+      })
+    });
+    if (!resp.ok) { const e = await resp.json(); throw new Error(e.error?.message || 'API error'); }
+    const data = await resp.json();
+    return data.choices[0].message.content;
+  }
+
+  /* ─── CHAT ───────────────────────────────────────────────── */
+  let chatHistory = [];
+
+  function addMsg(text, isUser) {
+    const box = document.getElementById('chatMessages');
+    const d = document.createElement('div');
+    d.className = 'msg ' + (isUser?'msg-user':'msg-bot');
+    d.textContent = text;
+    box.appendChild(d);
+    box.scrollTop = box.scrollHeight;
+    return d;
+  }
+
+  async function sendChat() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+    input.value = '';
+    document.getElementById('chatSend').disabled = true;
+
+    addMsg(msg, true);
+    const thinking = addMsg('Thinking...', false);
+    thinking.classList.add('msg-thinking');
+
+    chatHistory.push({ role:'user', content: msg });
+
+    try {
+      const resp = await callGroq(chatHistory, PORTFOLIO_CONTEXT);
+      thinking.remove();
+      chatHistory.push({ role:'assistant', content: resp });
+      addMsg(resp, false);
+    } catch(e) {
+      thinking.textContent = '❌ Error: ' + e.message;
+      thinking.classList.remove('msg-thinking');
+    }
+    document.getElementById('chatSend').disabled = false;
+  }
+
+  function quickAsk(q) {
+    document.getElementById('chatInput').value = q;
+    sendChat();
+  }
+
+  /* ─── PROJECT IDEA GENERATOR ─────────────────────────────── */
+  async function generateIdea() {
+    const tech = document.getElementById('techSelect').value;
+    const domain = document.getElementById('domainSelect').value;
+    const out = document.getElementById('ideaOutput');
+    out.textContent = 'Generating idea...';
+    try {
+      const resp = await callGroq([{
+        role:'user',
+        content: `Generate a unique, creative project idea for a student developer using: Tech Stack: ${tech}, Domain: ${domain}. 
+Include: 1) Project Name, 2) Problem it solves, 3) Key features (5 points), 4) Potential impact, 5) MVP timeline estimate. Be specific and practical.`
+      }]);
+      out.textContent = resp;
+    } catch(e) {
+      out.textContent = '❌ ' + e.message;
+    }
+  }
+
+  /* ─── RESUME ANALYZER ────────────────────────────────────── */
+  async function analyzeResume(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const text = await file.text();
+    doAnalyze(text.slice(0,3000));
+  }
+
+  async function analyzeSoumyaResume() {
+    const soumyaResume = `Soumya Das | Full Stack Developer | IMCA @ Parul University | CGPA: 8.54
+Email: soumyadastopper2006@gmail.com | GitHub: github.com/Soumya-Das-2006
+Skills: HTML5, CSS3, JavaScript, React, PHP, Node.js, Python, MySQL, MongoDB, Django, Bootstrap, Tailwind, Git, AI/ML
+Projects: AI Crop Health System (CNN, 96% accuracy), Rural Banking Platform (AI fraud detection), LMS (1000+ users), Organic Marketplace
+Certifications: Google Analytics, Python Essentials, SQL 101, C# Microsoft, Smart India Hackathon 2025
+Education: IMCA Parul University 2024-2028 | HSC West Bengal Board 2024
+Experience: Full Stack Developer on multiple production systems since 2024`;
+    doAnalyze(soumyaResume);
+  }
+
+  async function doAnalyze(text) {
+    const out = document.getElementById('analyzeResult');
+    out.style.display = 'block';
+    out.textContent = 'Analyzing resume...';
+    try {
+      const resp = await callGroq([{
+        role:'user',
+        content: `Analyze this resume and provide structured feedback:
+
+${text}
+
+Provide:
+1. ✅ Strengths (3-4 points)
+2. 🔧 Areas to Improve (3-4 points)
+3. 💡 Suggestions for Enhancement
+4. 📊 Overall Score /10
+5. 🎯 Best Role Fit
+
+Be constructive and specific.`
+      }]);
+      out.textContent = resp;
+    } catch(e) {
+      out.textContent = '❌ ' + e.message;
+    }
+  }
+
+  /* ─── INTERVIEW COACH ────────────────────────────────────── */
+  async function generateQuestion() {
+    const topic = document.getElementById('topicSelect').value;
+    const diff = document.getElementById('diffSelect').value;
+    const out = document.getElementById('questionOutput');
+    out.textContent = 'Generating question...';
+    try {
+      const resp = await callGroq([{
+        role:'user',
+        content: `Generate a ${diff} level coding/technical interview question on topic: ${topic}.
+Include: 1) The Question, 2) Example Input/Output (if applicable), 3) Hint (subtle), 4) Solution approach (brief).
+Format clearly.`
+      }]);
+      out.textContent = resp;
+    } catch(e) {
+      out.textContent = '❌ ' + e.message;
+    }
+  }
+
+  /* ─── CONTACT FORM ───────────────────────────────────────── */
+  function sendContactEmail() {
+    const name = document.getElementById('cName').value.trim();
+    const email = document.getElementById('cEmail').value.trim();
+    const subject = document.getElementById('cSubject').value.trim();
+    const message = document.getElementById('cMessage').value.trim();
+    const fb = document.getElementById('form-feedback');
+
+    if (!name||!email||!message) {
+      fb.style.display='block'; fb.style.color='var(--glow3)';
+      fb.textContent = '⚠️ Please fill in Name, Email, and Message.'; return;
+    }
+
+    const mailto = `mailto:soumyadastopper2006@gmail.com?subject=${encodeURIComponent(subject||'Portfolio Inquiry from '+name)}&body=${encodeURIComponent(`Hi Soumya,\n\nMy name is ${name} (${email}).\n\n${message}`)}`;
+    window.open(mailto);
+    fb.style.display='block'; fb.style.color='var(--green)';
+    fb.textContent = '✅ Email client opened! Your message is ready to send.';
+  }
+
+  /* ─── NAVBAR SCROLL ──────────────────────────────────────── */
+  window.addEventListener('scroll', ()=>{
+    document.getElementById('navbar').style.padding = window.scrollY > 50 ? '12px 60px' : '20px 60px';
+  });
+
+  /* ─── REVEAL ON SCROLL ───────────────────────────────────── */
+  const revealItems = document.querySelectorAll('.project-card, .cert-card, .tl-item, .highlight-item, .skill-card, .tech-pill');
+  const revealObs = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if (e.isIntersecting) {
+        e.target.style.opacity = '0';
+        e.target.style.transform = 'translateY(24px)';
+        e.target.style.transition = `opacity .5s ${(i%5)*0.08}s ease, transform .5s ${(i%5)*0.08}s ease`;
+        setTimeout(()=>{
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }, 50);
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealItems.forEach(el => { el.style.opacity='0'; revealObs.observe(el); });
+
+</script>
+</body>
+</html>
